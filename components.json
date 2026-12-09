@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "generatedFrom": {
     "manifest": "component-manifest.json",
-    "manifest_updated_at": "2026-11-11"
+    "manifest_updated_at": "2026-12-03"
   },
   "totals": {
-    "components": 74,
+    "components": 76,
     "statuses": {
-      "stable": 59,
-      "in-progress": 12,
-      "planned": 3
+      "stable": 60,
+      "in-progress": 14,
+      "planned": 2
     },
-    "preview_pages": 64,
-    "component_pages": 38,
-    "foundation_pages": 26
+    "preview_pages": 67,
+    "component_pages": 40,
+    "foundation_pages": 27
   },
   "statuses": {
     "stable": "Построен, протестирован, готов к использованию в экранах",
@@ -304,12 +304,12 @@
     },
     {
       "name": "Drawer",
-      "status": "planned",
+      "status": "in-progress",
       "figma_page": "Drawer/BottomSheet",
-      "hasStories": false,
-      "hasSitePage": false,
+      "hasStories": true,
+      "hasSitePage": true,
       "hasSpec": true,
-      "sitePage": null,
+      "sitePage": "preview/drawer.html",
       "specDir": null
     },
     {
@@ -391,6 +391,16 @@
       "hasSitePage": true,
       "hasSpec": true,
       "sitePage": "preview/input-search.html",
+      "specDir": null
+    },
+    {
+      "name": "LineChart",
+      "status": "in-progress",
+      "figma_page": "↳ LineChart",
+      "hasStories": true,
+      "hasSitePage": true,
+      "hasSpec": true,
+      "sitePage": null,
       "specDir": null
     },
     {
@@ -566,6 +576,16 @@
       "specDir": "components/Slider"
     },
     {
+      "name": "Sparkline",
+      "status": "in-progress",
+      "figma_page": "↳ Sparkline",
+      "hasStories": true,
+      "hasSitePage": true,
+      "hasSpec": true,
+      "sitePage": "preview/sparkline.html",
+      "specDir": null
+    },
+    {
       "name": "Spinner",
       "status": "stable",
       "figma_page": "Feedback",
@@ -637,7 +657,7 @@
     },
     {
       "name": "Table",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "Molecules",
       "hasStories": true,
       "hasSitePage": true,

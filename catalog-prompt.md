@@ -29,8 +29,8 @@
    (у ChipGroup not_for: status-only). Пара «основное + вторичное действие» —
    Buttons Group (ui_patterns: action-group).
 
-Знаменатели: компонентов 74 · с ai_mapping 70 (нет: ListItem, SidebarMenu, StatusMessage, Slider) · с react_props 70 · с react_path 72 · статусы: stable 59, in-progress 12, planned 3.
-generatedFrom: manifest v1.1.0, updated_at 2026-11-11.
+Знаменатели: компонентов 76 · с ai_mapping 72 (нет: ListItem, SidebarMenu, StatusMessage, Slider) · с react_props 72 · с react_path 75 · статусы: stable 60, in-progress 14, planned 2.
+generatedFrom: manifest v1.2.0, updated_at 2026-12-03.
 
 ## Компоненты
 
@@ -218,13 +218,13 @@ pairs-with: ButtonsGroup
 keywords: вертикальный разделитель, vertical divider, разделитель тулбара, separator inline
 props: orientation=[horizontal|vertical] contrast=[low|medium|high] padding:DividerPadding
 
-### Drawer — planned
-react_path: —
+### Drawer — in-progress
+src/components/Drawer/Drawer.tsx
 when: side-panel, bottom-sheet, filter-panel, entity-details, create-entity, edit-entity
 not-for: confirmation-dialog, destructive-confirm, toast-notification, inline-alert, dropdown-menu, anchored-popover, persistent-sidebar
 pairs-with: —
 keywords: —
-props: backLink:boolean title:string subtitle:string showSubtitle:boolean showScrollbar:boolean children:ReactNode (Figma: Swap Container, тип SLOT) mobile:boolean (вьюпортная ось Mobile Off|On: боковая панель / нижний лист)
+props: isOpen:boolean onClose:() => void title:string subtitle:string showSubtitle:boolean backLink:{ label: string; onClick: () => void } children:ReactNode (Figma: Swap Container, тип SLOT) showScrollbar:boolean mobile:boolean (вьюпортная ось Mobile Off|On: боковая панель / нижний лист) scrim:boolean (блокирующий режим: подложка + трап + блокировка прокрутки + aria-modal) closeOnScrimClick:boolean closeOnEscape:boolean footerLink:{ label: string; onClick: () => void } (узел LinkText подвала, desktop) actions:ReactNode (узел Buttons Group подвала, desktop)
 
 ### DropdownMenu — stable
 src/components/DropdownMenu/index.ts
@@ -482,7 +482,7 @@ pairs-with: Switch, Checkbox, Radio
 keywords: переключатель, switcher, toggle, вкл выкл, on off, настройка мгновенная
 props: label:string caption:string iconHelp:boolean variant=[ghost|container] labelPosition=[right|left] size=[sm|md] checked:boolean disabled:boolean validation:'negative' onChange:(checked: boolean) => void aria-describedby:string id:string name:string value:string
 
-### Table — in-progress
+### Table — stable
 src/components/Table/Table.tsx
 when: data-table, registry-table, sortable-table, selectable-rows, table-container
 not-for: record-card, key-value-pairs, pinned-columns, column-resize, virtualization, mobile-table
@@ -625,3 +625,19 @@ not-for: —
 pairs-with: —
 keywords: —
 props: size=[sm|md|lg|xl]
+
+### Sparkline — in-progress
+src/components/Sparkline/Sparkline.tsx
+when: trend-line, inline-metric-trend, sparkline-chart, period-form
+not-for: precise-values, category-comparison, share-of-total, full-chart-with-axes
+pairs-with: TableCell, DataItem, Card
+keywords: спарклайн, sparkline, тренд, трендовая линия, динамика, график в строке, линия без осей, trend, mini chart, inline chart
+props: data:number[] tone=[auto|positive|negative|neutral] width:number height:number decorative:boolean aria-label:string className:string
+
+### LineChart — in-progress
+src/components/LineChart/LineChart.tsx
+when: line-chart, time-series-chart, trend-chart-with-axes, metric-chart
+not-for: sparkline-trend, category-comparison, share-of-total, precise-values-table
+pairs-with: Table, Sparkline, DataItem, Card
+keywords: линейный график, график с осями, ось, сетка, динамика, тренд, подсказка точки, line chart, time series, chart with axes, trend
+props: data:LineChartPoint[] tone=[auto|positive|negative|neutral] width:number height:number decorative:boolean aria-label:string yTicks:number className:string

@@ -5,7 +5,7 @@ description: FinancialDS design system - build or mock web UI screens with its R
 
 # FinancialDS — build screens with these components
 
-B2B financial design system, desktop-first, APCA contrast. Components are plain React with props; all colors, spacing and typography are `--ds-*` tokens. Catalog: 74 components (59 stable, 12 in-progress, 3 planned; {'manifest': 'component-manifest.json', 'manifest_updated_at': '2026-11-11'}).
+B2B financial design system, desktop-first, APCA contrast. Components are plain React with props; all colors, spacing and typography are `--ds-*` tokens. Catalog: 76 components (60 stable, 14 in-progress, 2 planned; {'manifest': 'component-manifest.json', 'manifest_updated_at': '2026-12-03'}).
 
 ## Hard rules (always, in any screen)
 
