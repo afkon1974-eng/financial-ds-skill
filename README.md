@@ -14,8 +14,9 @@ text pairs, amounts, status dictionary, error trio, irreversible confirmations, 
 intents) and the output contract (a single static-prototype TSX file — see
 `example-snapshot.tsx`). `INSTRUCTIONS.md` is a short always-on layer to paste into an
 agent's own AGENTS.md / CLAUDE.md / Cursor rules. The sibling files hold the full
-conventions, the component catalog (when / not-for / pairs-with / props) and the
-machine-readable manifest.
+conventions, the component catalog (when / not-for / pairs-with / props), the
+machine-readable manifest, and `TEXTS.md` — the generated rules for copy, signs and
+formats (quotes, non-breaking spaces, dashes, dates, masks).
 
 `fonts/` carries the Inter subset (SIL OFL 1.1 — `fonts/OFL.txt`) that `site/base.css`
 declares in the registry base layer.
