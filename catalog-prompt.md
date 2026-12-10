@@ -30,7 +30,7 @@
    Buttons Group (ui_patterns: action-group).
 
 Знаменатели: компонентов 76 · с ai_mapping 72 (нет: ListItem, SidebarMenu, StatusMessage, Slider) · с react_props 72 · с react_path 75 · статусы: stable 60, in-progress 14, planned 2.
-generatedFrom: manifest v1.4.0, updated_at 2026-12-10.
+generatedFrom: manifest v1.5.0, updated_at 2026-12-10.
 
 ## Компоненты
 
