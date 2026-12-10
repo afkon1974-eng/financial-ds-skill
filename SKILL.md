@@ -11,9 +11,21 @@ B2B financial design system, desktop-first, APCA contrast. Components are plain 
 
 Components and tokens are distributed as a **shadcn registry** of plain ES modules; the host of the registry gives you its base URL.
 
-1. Register the channel in the project's `components.json`:
+1. Register the channel in the project's `components.json`. The CLI validates this file strictly (4.24.1: `rawConfigSchema.strict()`), so keep every field — a `registries`-only file is rejected with `Invalid configuration found in components.json`:
    ```json
-   { "registries": { "@financialds": "<registry-url>/{name}.json" } }
+   {
+     "$schema": "https://ui.shadcn.com/schema.json",
+     "style": "new-york",
+     "rsc": false,
+     "tsx": true,
+     "tailwind": { "config": "", "css": "src/index.css", "baseColor": "neutral", "cssVariables": true },
+     "aliases": { "components": "~/src/components", "utils": "~/src/utils", "ui": "~/src/components", "lib": "~/src/components/shared", "hooks": "~/src/hooks" },
+     "registries": { "@financialds": "<registry-url>/{name}.json" }
+   }
+   ```
+   The CLI also reads the path alias from `tsconfig.json` and fails without it (`Failed to load tsconfig.json`), so a fresh project needs one too:
+   ```json
+   { "compilerOptions": { "baseUrl": ".", "paths": { "src/*": ["./src/*"] }, "jsx": "react-jsx", "module": "esnext", "moduleResolution": "bundler", "target": "es2022", "skipLibCheck": true } }
    ```
 2. Install the components the screen needs — dependencies (shared CSS, tokens, base layer) arrive automatically:
    ```
