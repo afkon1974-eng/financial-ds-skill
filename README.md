@@ -17,6 +17,9 @@ agent's own AGENTS.md / CLAUDE.md / Cursor rules. The sibling files hold the ful
 conventions, the component catalog (when / not-for / pairs-with / props) and the
 machine-readable manifest.
 
+`fonts/` carries the Inter subset (SIL OFL 1.1 — `fonts/OFL.txt`) that `site/base.css`
+declares in the registry base layer.
+
 This repository is a **generated mirror** — do not edit: every content file is
 overwritten on sync from the source Design-System repository
 (`tools/publish-consumer-skill.py`). MIT licensed.

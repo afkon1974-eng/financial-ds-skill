@@ -7,6 +7,29 @@ description: FinancialDS design system - build or mock web UI screens with its R
 
 B2B financial design system, desktop-first, APCA contrast. Components are plain React with props; all colors, spacing and typography are `--ds-*` tokens. Catalog: 76 components (60 stable, 14 in-progress, 2 planned; {'manifest': 'component-manifest.json', 'manifest_updated_at': '2026-12-03'}).
 
+## Setup — how the components arrive (registry channel)
+
+Components and tokens are distributed as a **shadcn registry** of plain ES modules; the host of the registry gives you its base URL.
+
+1. Register the channel in the project's `components.json`:
+   ```json
+   { "registries": { "@financialds": "<registry-url>/{name}.json" } }
+   ```
+2. Install the components the screen needs — dependencies (shared CSS, tokens, base layer) arrive automatically:
+   ```
+   npx shadcn@4.24.1 add @financialds/table @financialds/button
+   ```
+3. At the app entry import the two layers in this order (both arrive with the tokens item):
+   ```ts
+   import '../site/tokens.css';
+   import '../site/base.css';
+   ```
+   Tokens give the `--ds-*` values; the base layer sets the page font, background and text colour and declares the Inter faces (public skill mirror; offline the browser falls back to the system stack).
+4. Import components by path — a component imports its own CSS, do not restate it:
+   ```ts
+   import { Button } from 'src/components/Button/Button';
+   ```
+
 ## Hard rules (always, in any screen)
 
 - **Colors** — never hardcode hex/rgb; every color is `var(--ds-*)`.
