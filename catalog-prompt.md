@@ -29,7 +29,7 @@
    (у ChipGroup not_for: status-only). Пара «основное + вторичное действие» —
    Buttons Group (ui_patterns: action-group).
 
-Знаменатели: компонентов 76 · с ai_mapping 72 (нет: ListItem, SidebarMenu, StatusMessage, Slider) · с react_props 72 · с react_path 75 · статусы: stable 60, in-progress 14, planned 2.
+Знаменатели: компонентов 76 · с ai_mapping 73 (нет: ListItem, SidebarMenu, Slider) · с react_props 72 · с react_path 75 · статусы: stable 60, in-progress 14, planned 2.
 generatedFrom: manifest v1.7.0, updated_at 2026-12-10.
 
 ## Компоненты
@@ -69,7 +69,7 @@ props: size=[xs|sm|md|lg|xl] back:ReactElement<AvatarProps> front:ReactElement<A
 ### Alert — stable
 src/components/Alert/Alert.tsx
 when: inline-feedback, validation-message, system-message, warning-banner, info-block, error-block
-not-for: toast-notification, modal, status-badge, passive-label
+not-for: toast-notification, modal, status-badge, passive-label, empty-state, error-page, operation-status
 pairs-with: Button/Solid, Button/Ghost, Input
 keywords: алерт, alert, предупреждение, ошибка, уведомление inline, сообщение системы, warning block, info block, validation error, ошибка валидации
 props: intent=[info|positive|warning|negative] title:React.ReactNode description:React.ReactNode closable:boolean onClose:React.MouseEventHandler<HTMLButtonElement> closeAriaLabel:string children:React.ReactNode secondaryLabel:React.ReactNode onSecondaryClick:React.MouseEventHandler<HTMLButtonElement> tertiaryLabel:React.ReactNode onTertiaryClick:React.MouseEventHandler<HTMLButtonElement>
@@ -349,7 +349,7 @@ props: options:MultiSelectOption[] value:string[] defaultValue:string[] onChange
 ### Notification — stable
 src/components/Notification/Notification.tsx
 when: feedback, status-message, auto-dismiss, action-result
-not-for: blocking-errors, confirmation-dialogs, inline-validation
+not-for: blocking-errors, confirmation-dialogs, inline-validation, empty-state, error-page, operation-status
 pairs-with: Button, Modal
 keywords: notification, toast, уведомление, тост, сообщение, алерт, feedback
 props: variant=[info|positive|warning|negative] duration=[number] action=[object]
@@ -612,10 +612,10 @@ props: open:boolean count:ReactNode actions:ActionToastAction[] moreActions:Acti
 
 ### StatusMessage — in-progress
 src/components/StatusMessage/StatusMessage.tsx
-when: —
-not-for: —
-pairs-with: —
-keywords: —
+when: empty-state, loading-error, operation-status, no-access, success-state, error-page, content-area-state
+not-for: loading-area, toast-notification, inline-banner, field-error, single-table-cell, confirmation-dialog, page-transition
+pairs-with: Button, Tag, Skeleton, Alert, Notification
+keywords: пустое состояние, ничего не найдено, ошибка загрузки, нет доступа, состояние области, статус операции, успех операции, пусто, empty state, error page, no access, 403, 404, 500, повторить, запросить доступ, сбросить фильтры
 props: size=[sm|md]
 
 ### Slider — in-progress
