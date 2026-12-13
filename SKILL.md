@@ -9,7 +9,21 @@ B2B financial design system, desktop-first, APCA contrast. Components are plain 
 
 ## Setup — how the components arrive (registry channel)
 
-Components and tokens are distributed as a **shadcn registry** of plain ES modules; the host of the registry gives you its base URL.
+FinancialDS is distributed as a **shadcn registry** of plain ES modules. Two ways to receive it install the same items; pick one.
+
+### A. Private GitHub registry — no server, no registry config
+
+The repository `afkon1974-eng/Design-System` is itself the registry: `registry.json` lives at its root. It is **private**, so the consumer needs read access — the GitHub CLI is enough, or a fine-grained token with **Contents: Read-only**:
+```
+gh auth login                                   # once, locally
+# CI instead: export GH_TOKEN=<fine-grained PAT>
+npx shadcn@latest add afkon1974-eng/Design-System/table afkon1974-eng/Design-System/button
+```
+No `registries` section is needed for this route. Verified 11.12.2026 on CLI 4.24.1: `✔ Using gh credentials.` then 17 files for one component (TSX, component CSS, shared files, `site/tokens.css`, `site/base.css`); four components plus the token layer landed in the documented paths.
+
+### B. HTTP registry — any host that serves the items
+
+The host gives you the base URL of a registry endpoint (`.../{name}.json`). Then:
 
 1. Register the channel in the project's `components.json`. The CLI validates this file strictly (4.24.1: `rawConfigSchema.strict()`), so keep every field — a `registries`-only file is rejected with `Invalid configuration found in components.json`:
    ```json
@@ -31,7 +45,10 @@ Components and tokens are distributed as a **shadcn registry** of plain ES modul
    ```
    npx shadcn@4.24.1 add @financialds/table @financialds/button
    ```
-3. At the app entry import the two layers in this order (both arrive with the tokens item):
+
+### Import the two layers at the entry (both arrive with the tokens item)
+
+3. Import tokens and base, in this order:
    ```ts
    import '../site/tokens.css';
    import '../site/base.css';
@@ -41,6 +58,27 @@ Components and tokens are distributed as a **shadcn registry** of plain ES modul
    ```ts
    import { Button } from 'src/components/Button/Button';
    ```
+
+### MCP — the same registry through the official shadcn server
+
+The official `shadcn` MCP server reads the registry through `components.json`; for the private repository the token travels in the header. Verified 11.12.2026 with `afkon1974-eng/Design-System`:
+```json
+{
+  "registries": {
+    "@financialds": {
+      "url": "https://raw.githubusercontent.com/afkon1974-eng/Design-System/main/_registry/{name}.json",
+      "headers": { "Authorization": "Bearer ${GH_TOKEN}" }
+    }
+  }
+}
+```
+```
+export GH_TOKEN=$(gh auth token)   # or a fine-grained PAT with Contents: Read-only
+npx shadcn@latest mcp init --client claude
+```
+Measured that day: 7 tools; `list_items_in_registries` — **88 of 88** items; `search_items_in_registries` "button" — 8 hits; `get_item_examples_from_registries` returns the TSX source. Without the token the private raw URL answers 404.
+
+The public mirror (registry without a token) is **not published** — a separate owner decision, not a promise of this skill.
 
 ## Hard rules (always, in any screen)
 
@@ -56,12 +94,21 @@ Components and tokens are distributed as a **shadcn registry** of plain ES modul
 - **Irreversible actions** — require a confirmation step; the confirm button is `variant="solid" intent="negative"` labeled `<Verb> <Object>`.
 - **Buttons** — main action of a screen/dialog is `solid` + `neutral` (black); brand red is the CTA only (at most one per screen, never inside a modal/form/table row); there is **no `warning` intent** on Button.
 
+## Process (in this order)
+
+1. **Read the screen type and its taste profile.** Decide what the screen is — operational (mass processing), settings/profile, or acquisition (login/registration) — and read the matching section of `conventions.md` (dual-mode ADR-009: operational is the default). Done when you can name the type in one line.
+2. **Pick the canvas before the sections.** The page tone and the section surface are two different tokens — a section sits on `var(--ds-surface)` over the page tone (`--ds-surface-muted` where the page reads white); settings keep `--ds-layout-gap-zone` between zones. Done when the page background and the section surface visibly differ.
+3. **Build from the catalog**, components only (`catalog-prompt.md`, documented props only); never hand-build a copy of a component. Done when every component is `stable` and every prop is documented.
+4. **Run the self-review**: every sweep in `CHECKLIST.md` by grep, then its visual yes/no list. Done when every sweep is 0 and every visual answer is "yes" or has a stated fix.
+5. **Check the output contract** (single TSX, default export `Screen`, `--ds-*` only, static prototype). Done when the file follows `example-snapshot.tsx` exactly.
+
 ## Choosing components
 
 - Full catalog with when / not-for / pairs-with / exact props: **catalog-prompt.md**. Scenario matches `when:`; a `not-for:` veto overrides the match; `pairs-with:` names the neighbors. Only `stable` components go into output.
 - Full component APIs, theming (data-theme, theme-invert), locale dictionary: **conventions.md**.
 - Machine-readable manifest (status, source paths): **components.json**.
 - Texts, signs and formats (copy rules for every visible string): **TEXTS.md**.
+- Screen composition (order of blocks, data and density rules): **templates.md** — T1 registry, T2 summary table, form, area states.
 
 ## Output contract
 

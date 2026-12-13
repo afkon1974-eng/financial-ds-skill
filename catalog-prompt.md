@@ -29,7 +29,7 @@
    (у ChipGroup not_for: status-only). Пара «основное + вторичное действие» —
    Buttons Group (ui_patterns: action-group).
 
-Знаменатели: компонентов 76 · с ai_mapping 73 (нет: ListItem, SidebarMenu, Slider) · с react_props 72 · с react_path 75 · статусы: stable 60, in-progress 14, planned 2.
+Знаменатели: компонентов 76 · с ai_mapping 73 (нет: ListItem, SidebarMenu, Slider) · с react_props 73 · с react_path 75 · статусы: stable 60, in-progress 14, planned 2.
 generatedFrom: manifest v1.9.0, updated_at 2026-12-11.
 
 ## Компоненты
@@ -288,7 +288,7 @@ when: container-card, panel, content-card, summary-block, form-group-container
 not-for: alert, data-pair, document-card, list-row, menu-item
 pairs-with: Button, Tag, DocumentCard, DataItem
 keywords: карточка, панель, контейнер, card, panel, container
-props: —
+props: size=[sm|md|lg]
 
 ### DocumentCard — in-progress
 src/components/DocumentCard/DocumentCard.tsx
