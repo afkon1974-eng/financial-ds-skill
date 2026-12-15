@@ -1,6 +1,10 @@
 ---
 name: financial-ds
 description: FinancialDS design system - build or mock web UI screens with its React components (Button, Input, Tag, DataItem, Table, ...). Use when a task asks to build a screen, page or prototype with FinancialDS components, or when screen code must follow the FinancialDS --ds-* token system.
+version: 1.0.0
+requires:
+  sandbox:
+    toolSchemaVersion: 1
 ---
 
 # FinancialDS — build screens with these components
@@ -92,6 +96,7 @@ The public mirror (registry without a token) is **not published** — a separate
 - **Errors** — always three parts: cause · next action · error code; the code must be real (from the service contract), never invented.
 - **Copy and formats** — follow **TEXTS.md**: quotes/ёлочки, non-breaking spaces, dashes vs minus, dates `ДД.ММ.ГГГГ ЧЧ:ММ`, masks, no «Что-то пошло не так».
 - **Irreversible actions** — require a confirmation step; the confirm button is `variant="solid" intent="negative"` labeled `<Verb> <Object>`.
+- **Hidden at load** — the table is visible on load; the confirmation dialog and the empty state stay invisible until the action that opens them. `[hidden]` loses to your own `display`: add `[hidden]{display:none}` or drive visibility with your own state attribute (the DS Modal uses `data-open`), and check the loaded screen, not only the code.
 - **Buttons** — main action of a screen/dialog is `solid` + `neutral` (black); brand red is the CTA only (at most one per screen, never inside a modal/form/table row); there is **no `warning` intent** on Button.
 
 ## Process (in this order)
