@@ -44,7 +44,7 @@ empty states, numbers, dates, units.
 - percent: `15 %` with a non-breaking space.
 
 ### Numbers and amounts
-- amounts are exact decimals: separators and the decimal comma/point come from `Intl.NumberFormat(<interface locale>)` (ND-51: ru `1 234 567,50`, en `1,234,567.50`); never abbreviated (`1.2k`), never silently rounded.
+- amounts are exact decimals: separators and the decimal comma/point come from `Intl.NumberFormat(<interface locale>)` (ND-51: ru `1 234 567,50`, en `1,234,567.50`); never abbreviated (`1.2k`), never silently rounded. Create the formatter once at module level and reference its constants in JSX; hand-rolled separators, `toFixed` and `toLocaleString()` are forbidden.
 - do not mix Russian and English number formats in one view.
 - digit grouping does not apply to identifiers (ИНН, ОГРН, account, card): show them as a solid string.
 

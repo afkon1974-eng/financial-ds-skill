@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "generatedFrom": {
     "manifest": "component-manifest.json",
-    "manifest_updated_at": "2026-12-11"
+    "manifest_updated_at": "2026-12-16"
   },
   "totals": {
     "components": 76,
     "statuses": {
-      "stable": 60,
-      "in-progress": 14,
+      "stable": 74,
+      "in-progress": 0,
       "planned": 2
     },
     "preview_pages": 67,
@@ -43,7 +43,7 @@
     },
     {
       "name": "AutoComplete",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Fields",
       "hasStories": true,
       "hasSitePage": true,
@@ -167,7 +167,7 @@
     },
     {
       "name": "Card",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Card",
       "hasStories": true,
       "hasSitePage": true,
@@ -294,7 +294,7 @@
     },
     {
       "name": "DocumentCard",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Card",
       "hasStories": true,
       "hasSitePage": true,
@@ -304,7 +304,7 @@
     },
     {
       "name": "Drawer",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "Drawer/BottomSheet",
       "hasStories": true,
       "hasSitePage": true,
@@ -344,7 +344,7 @@
     },
     {
       "name": "InputAmount",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Fields",
       "hasStories": true,
       "hasSitePage": true,
@@ -365,7 +365,7 @@
     },
     {
       "name": "InputMask",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Fields",
       "hasStories": true,
       "hasSitePage": true,
@@ -375,7 +375,7 @@
     },
     {
       "name": "InputNumber",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Fields",
       "hasStories": true,
       "hasSitePage": true,
@@ -395,7 +395,7 @@
     },
     {
       "name": "LineChart",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ LineChart",
       "hasStories": true,
       "hasSitePage": true,
@@ -415,11 +415,11 @@
     },
     {
       "name": "ListItem",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Data Item",
       "hasStories": true,
       "hasSitePage": true,
-      "hasSpec": false,
+      "hasSpec": true,
       "sitePage": "preview/list-item.html",
       "specDir": null
     },
@@ -547,7 +547,7 @@
     },
     {
       "name": "SidebarMenu",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Dropdown menus",
       "hasStories": true,
       "hasSitePage": true,
@@ -567,7 +567,7 @@
     },
     {
       "name": "Slider",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Slider",
       "hasStories": true,
       "hasSitePage": true,
@@ -577,7 +577,7 @@
     },
     {
       "name": "Sparkline",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Sparkline",
       "hasStories": true,
       "hasSitePage": true,
@@ -607,7 +607,7 @@
     },
     {
       "name": "StatusMessage",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Status Message",
       "hasStories": true,
       "hasSitePage": true,
@@ -737,7 +737,7 @@
     },
     {
       "name": "TimePicker",
-      "status": "in-progress",
+      "status": "stable",
       "figma_page": "↳ Fields",
       "hasStories": true,
       "hasSitePage": true,

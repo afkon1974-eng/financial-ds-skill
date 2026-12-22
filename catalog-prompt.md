@@ -29,8 +29,8 @@
    (у ChipGroup not_for: status-only). Пара «основное + вторичное действие» —
    Buttons Group (ui_patterns: action-group).
 
-Знаменатели: компонентов 76 · с ai_mapping 73 (нет: ListItem, SidebarMenu, Slider) · с react_props 73 · с react_path 75 · статусы: stable 60, in-progress 14, planned 2.
-generatedFrom: manifest v1.9.0, updated_at 2026-12-11.
+Знаменатели: компонентов 76 · с ai_mapping 73 (нет: ListItem, SidebarMenu, Slider) · с react_props 73 · с react_path 75 · статусы: stable 74, in-progress 0, planned 2.
+generatedFrom: manifest v1.13.0, updated_at 2026-12-16.
 
 ## Компоненты
 
@@ -218,7 +218,7 @@ pairs-with: ButtonsGroup
 keywords: вертикальный разделитель, vertical divider, разделитель тулбара, separator inline
 props: orientation=[horizontal|vertical] contrast=[low|medium|high] padding:DividerPadding
 
-### Drawer — in-progress
+### Drawer — stable
 src/components/Drawer/Drawer.tsx
 when: side-panel, bottom-sheet, filter-panel, entity-details, create-entity, edit-entity
 not-for: confirmation-dialog, destructive-confirm, toast-notification, inline-alert, dropdown-menu, anchored-popover, persistent-sidebar
@@ -266,7 +266,7 @@ pairs-with: Input
 keywords: поиск, input search, строка поиска, поле поиска, search, фильтр
 props: labelVariant=[out|in] size=[sm|md|lg|xl] validation=[none|negative|positive|warning]
 
-### InputAmount — in-progress
+### InputAmount — stable
 src/components/InputAmount/index.ts
 when: amount-field, money-entry, transfer-amount, limit-amount, price-entry
 not-for: count-without-currency, read-only-amount-display, table-cell-edit, native-type-number
@@ -274,7 +274,7 @@ pairs-with: Input, InputNumber, Button/Solid, Alert
 keywords: сумма, поле суммы, amount, amount input, деньги, валюта, перевод, платёж, лимит, цена
 props: currency:string, ISO 4217 currencyLabel:string integer:boolean min:string (точная дробь) max:string (точная дробь) value:string (точная дробь, «1250.70») defaultValue:string onValueChange:(value: string, code: AMT-400…AMT-404 | null) => void onClear:() => void size=[sm|md|lg|xl] validation=[none|negative|positive|warning] disabled:boolean readOnly:boolean required:boolean label:string helperText:string labelOrientation=[top|left] labelAlign=[left|right] labelWidth:string | number labelVariant=[out|in]
 
-### InputNumber — in-progress
+### InputNumber — stable
 src/components/InputNumber/index.ts
 when: number-field, quantity-stepper, count-entry, percent-entry, number-stepper
 not-for: money-amount, negative-number, short-option-set, range-slider, native-type-number
@@ -282,15 +282,15 @@ pairs-with: InputAmount, Input, Button/Solid
 keywords: число, количество, шаг, штуки, процент, number input, stepper, spinbutton, плюс минус
 props: min:string (точная дробь, по умолчанию '0') max:string (точная дробь) step:string (по умолчанию '1') fractionDigits:number (по умолчанию 0) unit:string value:string (точная дробь) defaultValue:string onValueChange:(value: string, code: NUM-400…NUM-404 | null) => void onClear:() => void size=[sm|md|lg|xl] validation=[none|negative|positive|warning] disabled:boolean readOnly:boolean required:boolean label:string helperText:string labelOrientation=[top|left] labelAlign=[left|right] labelWidth:string | number labelVariant=[out|in]
 
-### Card — in-progress
+### Card — stable
 src/components/Card/Card.tsx
 when: container-card, panel, content-card, summary-block, form-group-container
 not-for: alert, data-pair, document-card, list-row, menu-item
 pairs-with: Button, Tag, DocumentCard, DataItem
 keywords: карточка, панель, контейнер, card, panel, container
-props: size=[sm|md|lg]
+props: size=[sm|md|lg] headingLevel=[2|3|4|5|6]
 
-### DocumentCard — in-progress
+### DocumentCard — stable
 src/components/DocumentCard/DocumentCard.tsx
 when: document-item, file-card, attachment-row, document-list-entry
 not-for: file-upload, generic-container, list-row, menu-item
@@ -298,7 +298,7 @@ pairs-with: Tag, Button, Upload, Card
 keywords: карточка документа, файл, документ, document card, file card
 props: —
 
-### AutoComplete — in-progress
+### AutoComplete — stable
 src/components/AutoComplete/AutoComplete.tsx
 when: autocomplete, search-suggest, combobox-single, typeahead, async-search-field, entity-lookup
 not-for: multi-select, tag-select, fixed-small-option-set, no-typing-select, status-display
@@ -306,7 +306,7 @@ pairs-with: InputSearch, MultiSelect, SelectField, SelectControl, DropdownMenu
 keywords: автокомплит, подсказки, поле с списком, autocomplete, suggestions, typeahead, combobox
 props: size=[sm|md|lg|xl]
 
-### InputMask — in-progress
+### InputMask — stable
 src/components/InputMask/index.ts
 when: masked-field, phone-entry, card-number-entry, account-number-entry, bik-entry, inn-entry, passport-entry
 not-for: money-amount, number-without-fixed-length, date-or-time, free-text, read-only-value-display
@@ -322,7 +322,7 @@ pairs-with: Button/Ghost, Breadcrumbs
 keywords: ссылка, link, гиперссылка, hyperlink, текстовая ссылка, inline link, подробнее, read more
 props: size=[sm|md|lg]
 
-### ListItem — in-progress
+### ListItem — stable
 src/components/ListItem/ListItem.tsx
 when: —
 not-for: —
@@ -426,7 +426,7 @@ pairs-with: DropdownMenu, Input
 keywords: селект, select field, выпадающий список, поле выбора, dropdown, выбор значения
 props: options:SelectOption[] value:string defaultValue:string onChange:(value: string) => void size=[sm|md|lg|xl] labelVariant=[out|in] validation=[none|negative] label:string placeholder:string helperText:string required:boolean disabled:boolean readOnly:boolean name:string
 
-### SidebarMenu — in-progress
+### SidebarMenu — stable
 src/components/SidebarMenu/SidebarMenu.tsx
 when: —
 not-for: —
@@ -546,7 +546,7 @@ pairs-with: Input, Button/Solid, Alert
 keywords: многострочное поле, textarea, text area, комментарий, comment, описание, description field, заметки, notes, сообщение, message field, многострочный ввод
 props: size=[sm|md|lg|xl] validation=[none|negative] labelVariant=[out|in] labelOrientation=[top|left] disabled:boolean readOnly:boolean required:boolean label:string helperText:string maxLength:number
 
-### TimePicker — in-progress
+### TimePicker — stable
 src/components/TimePicker/index.ts
 when: time-input, time-field, time-of-day
 not-for: date, duration, relative-time, approximate-time, read-only-display
@@ -610,15 +610,15 @@ pairs-with: TableCell, Checkbox, DropdownMenu, Notification
 keywords: панель действий, массовые действия, выбрано строк, снять выделение, bulk actions, action toast, selection bar, тост, всплывающий тост, уведомление о действии
 props: open:boolean count:ReactNode actions:ActionToastAction[] moreActions:ActionToastAction[] moreLabel:string onClear:() => void clearLabel:string type=[text|icon] size=[sm|md] loadingAction:string floating:boolean offset=[16|24|32|40|48|56] onExited:() => void
 
-### StatusMessage — in-progress
+### StatusMessage — stable
 src/components/StatusMessage/StatusMessage.tsx
 when: empty-state, loading-error, operation-status, no-access, success-state, error-page, content-area-state
 not-for: loading-area, toast-notification, inline-banner, field-error, single-table-cell, confirmation-dialog, page-transition
 pairs-with: Button, Tag, Skeleton, Alert, Notification
 keywords: пустое состояние, ничего не найдено, ошибка загрузки, нет доступа, состояние области, статус операции, успех операции, пусто, empty state, error page, no access, 403, 404, 500, повторить, запросить доступ, сбросить фильтры
-props: size=[sm|md]
+props: size=[sm|md] titleAs=[1|2|3|4|5|6]
 
-### Slider — in-progress
+### Slider — stable
 src/components/Slider/Slider.tsx
 when: —
 not-for: —
@@ -626,7 +626,7 @@ pairs-with: —
 keywords: —
 props: size=[sm|md|lg|xl]
 
-### Sparkline — in-progress
+### Sparkline — stable
 src/components/Sparkline/Sparkline.tsx
 when: trend-line, inline-metric-trend, sparkline-chart, period-form
 not-for: precise-values, category-comparison, share-of-total, full-chart-with-axes
@@ -634,7 +634,7 @@ pairs-with: TableCell, DataItem, Card
 keywords: спарклайн, sparkline, тренд, трендовая линия, динамика, график в строке, линия без осей, trend, mini chart, inline chart
 props: data:number[] tone=[auto|positive|negative|neutral] width:number height:number decorative:boolean aria-label:string className:string
 
-### LineChart — in-progress
+### LineChart — stable
 src/components/LineChart/LineChart.tsx
 when: line-chart, time-series-chart, trend-chart-with-axes, metric-chart
 not-for: sparkline-trend, category-comparison, share-of-total, precise-values-table
