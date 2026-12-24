@@ -29,8 +29,8 @@
    (у ChipGroup not_for: status-only). Пара «основное + вторичное действие» —
    Buttons Group (ui_patterns: action-group).
 
-Знаменатели: компонентов 76 · с ai_mapping 73 (нет: ListItem, SidebarMenu, Slider) · с react_props 73 · с react_path 75 · статусы: stable 74, in-progress 0, planned 2.
-generatedFrom: manifest v1.13.0, updated_at 2026-12-16.
+Знаменатели: компонентов 77 · с ai_mapping 77 · с react_props 74 · с react_path 76 · статусы: stable 75, in-progress 0, planned 2.
+generatedFrom: manifest v1.14.0, updated_at 2026-12-24.
 
 ## Компоненты
 
@@ -324,10 +324,10 @@ props: size=[sm|md|lg]
 
 ### ListItem — stable
 src/components/ListItem/ListItem.tsx
-when: —
-not-for: —
-pairs-with: —
-keywords: —
+when: record-list, document-list, open-record, search-result-row
+not-for: primary-navigation, side-menu, menu-actions, tab-navigation, comparison-table, read-only-value
+pairs-with: Avatar, Tag/Soft, DataItem
+keywords: запись списка, строка документа, открыть запись, list item, record row
 props: size=[sm|md]
 
 ### Modal — stable
@@ -428,10 +428,10 @@ props: options:SelectOption[] value:string defaultValue:string onChange:(value: 
 
 ### SidebarMenu — stable
 src/components/SidebarMenu/SidebarMenu.tsx
-when: —
-not-for: —
-pairs-with: —
-keywords: —
+when: primary-navigation, side-menu, application-sections, persistent-navigation
+not-for: record-list, menu-actions, content-tabs, temporary-panel, mobile-bottom-navigation
+pairs-with: Breadcrumbs, Tabs, ListItem
+keywords: боковое меню, разделы кабинета, навигация приложения, sidebar, side navigation
 props: —
 
 ### Skeleton — stable
@@ -620,10 +620,10 @@ props: size=[sm|md] titleAs=[1|2|3|4|5|6]
 
 ### Slider — stable
 src/components/Slider/Slider.tsx
-when: —
-not-for: —
-pairs-with: —
-keywords: —
+when: numeric-range, range-filter, threshold-adjustment, continuous-scale
+not-for: exact-money-entry, discrete-option-set, progress-display
+pairs-with: InputNumber, InputAmount
+keywords: ползунок, диапазон, порог, шкала, slider, range filter
 props: size=[sm|md|lg|xl]
 
 ### Sparkline — stable
@@ -633,6 +633,14 @@ not-for: precise-values, category-comparison, share-of-total, full-chart-with-ax
 pairs-with: TableCell, DataItem, Card
 keywords: спарклайн, sparkline, тренд, трендовая линия, динамика, график в строке, линия без осей, trend, mini chart, inline chart
 props: data:number[] tone=[auto|positive|negative|neutral] width:number height:number decorative:boolean aria-label:string className:string
+
+### Chart — stable
+src/components/Chart/Chart.tsx
+when: financial-chart, multi-series-chart, bar-chart, pie-chart, donut-chart, candlestick-chart, stacked-area-chart
+not-for: single-value, sparkline-trend, exact-transaction-reconciliation
+pairs-with: Table, Card, DataItem
+keywords: график, диаграмма, выручка, распределение, портфель, доли, японские свечи, столбцы, накопление, сравнение каналов, денежный поток
+props: spec:ChartSpec source:ChartSource title:string locale:string motion=[auto|off] range:ChartTimeRange | null onRangeChange:(range: ChartTimeRange | null) => void onEvent:(event: ChartEvent) => void
 
 ### LineChart — stable
 src/components/LineChart/LineChart.tsx

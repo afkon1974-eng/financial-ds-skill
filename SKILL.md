@@ -9,7 +9,7 @@ requires:
 
 # FinancialDS — build screens with these components
 
-B2B financial design system, desktop-first, APCA contrast. Components are plain React with props; all colors, spacing and typography are `--ds-*` tokens. Catalog: 76 components (74 stable, 0 in-progress, 2 planned; {'manifest': 'component-manifest.json', 'manifest_updated_at': '2026-12-16'}).
+B2B financial design system, desktop-first, APCA contrast. Components are plain React with props; all colors, spacing and typography are `--ds-*` tokens. Catalog: 77 components (75 stable, 0 in-progress, 2 planned; {'manifest': 'component-manifest.json', 'manifest_updated_at': '2026-12-24'}).
 
 ## Setup — how the components arrive (registry channel)
 
