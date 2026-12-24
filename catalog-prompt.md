@@ -484,8 +484,8 @@ props: label:string caption:string iconHelp:boolean variant=[ghost|container] la
 
 ### Table — stable
 src/components/Table/Table.tsx
-when: data-table, registry-table, sortable-table, selectable-rows, table-container
-not-for: record-card, key-value-pairs, pinned-columns, column-resize, virtualization, mobile-table
+when: data-table, registry-table, sortable-table, selectable-rows, table-container, pinned-columns, column-resize, virtualization
+not-for: record-card, key-value-pairs, mobile-table
 pairs-with: TableCell, Checkbox, Tag/Soft, Skeleton, Pagination
 keywords: таблица, table, реестр, сортировка, выбор строк, массовое действие, итоговая строка
 props: size=[sm|md|lg]

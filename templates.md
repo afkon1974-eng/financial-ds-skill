@@ -7,20 +7,28 @@ components in this skill (catalog-prompt.md, conventions.md).
 
 | Template | Use when | Not for | Order of blocks |
 |---|---|---|---|
-| T1 — Реестр | пользователь читает строки и решает по одной: платежи, операции, выписка, заявки; операционная работа (поиск, отзыв, ошибка строки) — MD, обзор и решение — LG | сводка/сравнение/агрегаты без построчных решений — T2; одна сущность — карточка объекта | page-header → filters → table (row size by task) → pagination:range |
-| T2 — Сводная таблица | вся выборка на одном экране: 4–6 колонок, агрегаты, сравнение объектов (без поиска и построчных действий) | построчные решения (поиск, отзыв, ошибка строки, действие на строку) — T1, независимо от числа строк; одна метрика — виджет | filters → table:md → note |
+| T1 — Реестр | пользователь открывает запись или читает строки и решает по одной: платежи, операции, выписка, заявки; операционная работа (поиск, отзыв, ошибка строки) — MD, обзор и решение — LG | сводка/сравнение/агрегаты без построчных решений — T2; одна сущность — карточка объекта | page-header → filters → table (row size by task) → pagination:range |
+| T2 — Сводная таблица | один показатель по периодам или вся выборка на одном экране: 4–6 колонок, агрегаты, сравнение объектов (без поиска и построчных действий) | построчные решения (поиск, отзыв, ошибка строки, действие на строку) — T1, независимо от числа строк; одно число без периодов — виджет | filters → table:md → note |
 | FORM — Форма | одна операция: платёж, перевод, заявка, правка реквизитов | правка одного поля в списке — оптимистичная правка, не форма | card → fields:md → actions:start |
 | STATES — Состояния области | пусто, загрузка или ошибка области экрана | бизнес-ошибка формы — Alert на форме, не статусный экран | empty → loading → error |
 
 ## T1 — Реестр
 
-Use when: пользователь читает строки и решает по одной: платежи, операции, выписка, заявки; операционная работа (поиск, отзыв, ошибка строки) — MD, обзор и решение — LG. Not for: сводка/сравнение/агрегаты без построчных решений — T2; одна сущность — карточка объекта.
+Use when: пользователь открывает запись или читает строки и решает по одной: платежи, операции, выписка, заявки; операционная работа (поиск, отзыв, ошибка строки) — MD, обзор и решение — LG. Not for: сводка/сравнение/агрегаты без построчных решений — T2; одна сущность — карточка объекта.
 
 Order: page-header → filters → table (row size by task) → pagination:range
 Row size: обзор/решение → lg; операционная работа → md
 Column modes: content, 2fr, 3fr, content, content (widths are modes, not pixels)
 
+**ListDetail** — Поиск записи и один переход к деталям. Не применять для массовых действий.
+npm: `import { ListDetail } from 'design-system'` + `import 'design-system/css/list-detail.css'`.
+Registry: `@financialds/list-detail`, import from `src/compositions/ListDetail/index` (includes CSS).
+`<ListDetail rows={rows} caption={labels.counterparty} href={detailUrl} onPresentationReady={onPresentationReady} />`
+
+ListDetail rows: id, name, date, status, amount (formatted string or null). Use onPresentationReady({container, mode, minTableWidth}) for restoration, never as a React ref. The product provides exact labels, stable URLs and permissions.
+
 Rules:
+- **list-detail** — Для перехода к записи, если ключевые поля не помещаются в блоке, используй ListItem href с различителем и полной суммой. Сохрани фильтры, порядок, страницу, прокрутку и фокус по ID. При сравнении, массовом выборе или без маршрута оставь таблицу.
 - **exact-decimal** — Суммы — exact decimal: разряды U+00A0, запятая, два знака, справа, tabular-nums; без «1,2 тыс.» и молчаливого округления.
 - **status-tag-soft** — Статус — слово словаря дословно в Tag soft, размер по строке (LG → md), interactive=false; Badge — число или точка.
 - **one-black-primary** — Одно главное действие на экран, и оно чёрное: Button intent=neutral solid; не больше одной.
@@ -34,12 +42,26 @@ Rules:
 
 ## T2 — Сводная таблица
 
-Use when: вся выборка на одном экране: 4–6 колонок, агрегаты, сравнение объектов (без поиска и построчных действий). Not for: построчные решения (поиск, отзыв, ошибка строки, действие на строку) — T1, независимо от числа строк; одна метрика — виджет.
+Use when: один показатель по периодам или вся выборка на одном экране: 4–6 колонок, агрегаты, сравнение объектов (без поиска и построчных действий). Not for: построчные решения (поиск, отзыв, ошибка строки, действие на строку) — T1, независимо от числа строк; одно число без периодов — виджет.
 
 Order: filters → table:md → note
 Row size: md
 
+**ComparisonTable** — Сопоставление по периодам. Управляй выбранным ID. Передавай data.metrics напрямую, сохраняя null. ComparisonTable сам отображает пропуск как «—». Для другой подписи используй missing.
+npm: `import { ComparisonTable } from 'design-system'` + `import 'design-system/css/comparison-table.css'`.
+Registry: `@financialds/comparison-table`, import from `src/compositions/ComparisonTable/index` (includes CSS).
+`<ComparisonTable rows={data.metrics} label={labels.company} periods={data.periods} selected={selected} select={setSelected} />`
+
+**AdaptiveSummary** — Чтение одной метрики по периодам. Указывай единицу один раз.
+npm: `import { AdaptiveSummary } from 'design-system'` + `import 'design-system/css/adaptive-summary.css'`.
+Registry: `@financialds/adaptive-summary`, import from `src/compositions/AdaptiveSummary/index` (includes CSS).
+`<AdaptiveSummary metric={metric} periods={periods} unit={unit} />`
+
+Rows/metric: id, name, values (formatted strings or null). Periods: stable {id, label} or unique strings. Preserve order and equal lengths. No ready or ref callback on matrix or summary.
+
 Rules:
+- **adaptive-summary** — Для чтения одной метрики по периодам в узком блоке покажи пары год и значение в исходном порядке. Отличай пропуск от нуля, сохраняй знак и единицы.
+- **comparison-axis** — Сравнение сохраняет оси и подписи при любом размере. Прокручивай таблицу до выбранного периода. У готовой Table pin left до двух слотов с учётом выбора, resizable для ширины, virtual требует stickyHeader и maxHeight.
 - **exact-decimal** — Суммы — exact decimal: разряды U+00A0, запятая, два знака, справа, tabular-nums; без «1,2 тыс.» и молчаливого округления.
 - **status-tag-soft** — Статус — слово словаря дословно в Tag soft, размер по строке (LG → md), interactive=false; Badge — число или точка.
 - **no-truncate-amounts** — Суммы и статусы не обрезаются никогда; длинные значения переносятся, не ломая сетку.
