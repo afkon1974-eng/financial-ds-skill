@@ -30,7 +30,7 @@
    Buttons Group (ui_patterns: action-group).
 
 Знаменатели: компонентов 77 · с ai_mapping 77 · с react_props 74 · с react_path 76 · статусы: stable 75, in-progress 0, planned 2.
-generatedFrom: manifest v1.14.0, updated_at 2026-12-24.
+generatedFrom: manifest v1.14.0, updated_at 2026-12-25.
 
 ## Компоненты
 
@@ -288,7 +288,7 @@ when: container-card, panel, content-card, summary-block, form-group-container
 not-for: alert, data-pair, document-card, list-row, menu-item
 pairs-with: Button, Tag, DocumentCard, DataItem
 keywords: карточка, панель, контейнер, card, panel, container
-props: size=[sm|md|lg] headingLevel=[2|3|4|5|6]
+props: size=[zero|sm|md|lg] headingLevel=[2|3|4|5|6]
 
 ### DocumentCard — stable
 src/components/DocumentCard/DocumentCard.tsx

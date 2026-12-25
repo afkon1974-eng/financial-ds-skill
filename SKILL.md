@@ -9,7 +9,7 @@ requires:
 
 # FinancialDS — build screens with these components
 
-B2B financial design system, desktop-first, APCA contrast. Components are plain React with props; all colors, spacing and typography are `--ds-*` tokens. Catalog: 77 components (75 stable, 0 in-progress, 2 planned; {'manifest': 'component-manifest.json', 'manifest_updated_at': '2026-12-24'}).
+B2B financial design system, desktop-first, APCA contrast. Components are plain React with props; all colors, spacing and typography are `--ds-*` tokens. Catalog: 77 components (75 stable, 0 in-progress, 2 planned; {'manifest': 'component-manifest.json', 'manifest_updated_at': '2026-12-25'}).
 
 ## Setup — how the components arrive (registry channel)
 
@@ -86,7 +86,7 @@ The public mirror (registry without a token) is **not published** — a separate
 
 ## Hard rules (always, in any screen)
 
-- **Cards** — for peer cards use `<Card.Grid>` with direct `Card` or `Card.Root` children. Omit `size` for responsive geometry. Set `placement="nested"` inside a grouped surface, `placement="panel"` in a side panel, otherwise use the page default. Add `dense` for compact catalogs and rows of four or more columns. See conventions.md for the width limits.
+- **Cards** — standalone `Card.Desktop` (zero/sm/md/lg) and `Card.Mobile` (zero/sm) expose topDecorate, header, body and footer independently. Zero removes outer fields and rounding. For peer cards use `Card.Grid` with these or regular `Card` / `Card.Root` children. Omit size for responsive geometry. Set `placement="nested"` inside a grouped surface, `placement="panel"` in a side panel, otherwise use the page default. Add `dense` for compact catalogs and rows of four or more columns. See conventions.md for section types and width limits.
 - **Brief fidelity** — preserve requested titles, facts, exact values, statuses and permitted actions. Keep implementation notes out of the UI. Report missing required facts to the requester. Never invent data, permissions, error codes or statuses. After an unanswered write, preserve uncertainty and offer only an available status check.
 - **Colors** — never hardcode hex/rgb; every color is `var(--ds-*)`.
 - **Spacing** — only `--ds-space-*` steps (1=4px, 2=8, 3=12, 4=16, 5=20, 6=24, 8=32, 10=40, 12=48, 16=64, 24=96). A step not on the scale silently renders 0.

@@ -142,7 +142,20 @@ Read `site/tokens.css` and the CSS a component imports before styling. Each comp
 - **Dialog footer: pass a `ButtonsGroup align="right" size="sm"` as the Modal `footer`** (each `Button` its own `size="sm"`) — it wraps to a second line when labels are long; a flex row of your own does not, and the last button ends up outside the dialog.
 ### Card collections
 
-Use `<Card.Grid>` for peer cards, including a single responsive summary. Put `Card` or `Card.Root` directly inside. Omit `size` to let the grid set padding, radius and vertical gap. A plain wrapper does not change placement. Use explicit sizes only for a specified fixed design.
+For a standalone card use `Card.Desktop` (zero, sm, md, lg) or `Card.Mobile` (zero, sm). Zero removes padding, radius, border and fill. Its bottom divider can be hidden with `bottomDivider={false}`. A plain tone preserves padding. Compose only the supplied sections:
+
+```tsx
+<Card.Desktop
+  topDecorate={{ type: 'tag', tag: <Tag>Обзор</Tag> }}
+  header={{ title: 'Портфель', type: 'sub2', headingLevel: 2 }}
+  body={{ text: 'Распределение средств по категориям.', type: 'body2' }}
+  footer={{ type: 'links', links: [<LinkText key="details" href="#details">Подробнее</LinkText>] }}
+/>
+```
+
+Header styles are h5, h6, sub1, sub2 and label1. Body supports body1, body2 and an optional slot. Top decoration accepts a tag with an optional date, or infographics/avatar with content. Footer accepts links, cta with a button and optional caption, or decorate with optional left, caption and right. Section gap may be 8, 12, 16, 20, 24 or false. Respect the source content.
+
+Use `<Card.Grid>` for peer cards, including a single responsive summary. Put `Card.Desktop`, `Card.Mobile`, `Card` or `Card.Root` directly inside. Omit size for automatic placement. Mobile stays at SM. A plain wrapper does not change placement. In a grouped surface distinguish inner cards by tone or contour and check for a single orphan at intermediate widths.
 
 | Placement | JSX | Grid gap below 768 / 768–1599 / 1600+ px |
 |---|---|---|
