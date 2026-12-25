@@ -142,12 +142,14 @@ Read `site/tokens.css` and the CSS a component imports before styling. Each comp
 - **Dialog footer: pass a `ButtonsGroup align="right" size="sm"` as the Modal `footer`** (each `Button` its own `size="sm"`) — it wraps to a second line when labels are long; a flex row of your own does not, and the last button ends up outside the dialog.
 ### Card collections
 
+Desktop and Mobile share four sections (Top Decorate, Header, Body, Footer). Use a direct DS Avatar with no size for automatic sizing. For h5/h6/sub1 the header avatar is 56 px on Desktop and 48 px on Mobile. For sub2/label1 it is 48/40. A top avatar stays 48. A supplied avatar size wins. Keep a supplied section gap, including false, when changing devices. Do not bind the manual gap to device mode. The former mobile-only child sets are archived.
+
 For a standalone card use `Card.Desktop` (zero, sm, md, lg) or `Card.Mobile` (zero, sm). Zero removes padding, radius, border and fill. Its bottom divider can be hidden with `bottomDivider={false}`. A plain tone preserves padding. Compose only the supplied sections:
 
 ```tsx
 <Card.Desktop
   topDecorate={{ type: 'tag', tag: <Tag>Обзор</Tag> }}
-  header={{ title: 'Портфель', type: 'sub2', headingLevel: 2 }}
+  header={{ title: 'Портфель', type: 'sub2', headingLevel: 2, avatar: <Avatar initials="АБ" />, gap: 12 }}
   body={{ text: 'Распределение средств по категориям.', type: 'body2' }}
   footer={{ type: 'links', links: [<LinkText key="details" href="#details">Подробнее</LinkText>] }}
 />

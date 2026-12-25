@@ -86,6 +86,7 @@ The public mirror (registry without a token) is **not published** — a separate
 
 ## Hard rules (always, in any screen)
 
+- **Shared Card sections** — use the same Top Decorate, Header, Body and Footer across devices. A direct DS Avatar without size follows heading style and device. Keep explicit gaps (8/12/16/20/24 or false) independent of device.
 - **Cards** — standalone `Card.Desktop` (zero/sm/md/lg) and `Card.Mobile` (zero/sm) expose topDecorate, header, body and footer independently. Zero removes outer fields and rounding. For peer cards use `Card.Grid` with these or regular `Card` / `Card.Root` children. Omit size for responsive geometry. Set `placement="nested"` inside a grouped surface, `placement="panel"` in a side panel, otherwise use the page default. Add `dense` for compact catalogs and rows of four or more columns. See conventions.md for section types and width limits.
 - **Brief fidelity** — preserve requested titles, facts, exact values, statuses and permitted actions. Keep implementation notes out of the UI. Report missing required facts to the requester. Never invent data, permissions, error codes or statuses. After an unanswered write, preserve uncertainty and offer only an available status check.
 - **Colors** — never hardcode hex/rgb; every color is `var(--ds-*)`.
