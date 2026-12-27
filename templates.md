@@ -51,6 +51,14 @@ npm: `import { ListDetail } from 'design-system'` + `import 'design-system/css/l
 Registry: `@financialds/list-detail`, import from `src/compositions/ListDetail/index` (includes CSS).
 `<ListDetail rows={rows} caption={labels.counterparty} href={detailUrl} onPresentationReady={onPresentationReady} />`
 
+**Массовое действие** — только если оно предусмотрено задачей.
+- **reset** — При смене фильтра по стандартному сценарию сбросьте выбор. Если политика не определена, уточните её до подключения действия.
+- **all** — Только по явному условию сохраните весь выбор в приложении. В Table передайте видимые выбранные ID. Покажите общее и скрытое количество.
+- **visible** — Если требуются только видимые строки, оставьте пересечение выбора и отфильтрованных ID.
+- **rights** — До отправки проверьте права на сервере и исключите удалённые записи. Пока права неизвестны, действие недоступно.
+- **revision** — При изменении состава, суммы, валюты, комиссии или получателя отмените старое подтверждение. Сверьте версию операции и ключ идемпотентности.
+- **unknown** — При неизвестном результате проверьте статус на сервере. Не повторяйте отправку автоматически.
+
 ListDetail rows: id, name, date, status, amount (formatted string or null). Use onPresentationReady({container, mode, minTableWidth}) for restoration, never as a React ref. The product provides exact labels, stable URLs and permissions.
 
 Rules:
