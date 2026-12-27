@@ -68,11 +68,14 @@ The trap is `--ds-text-*`: one prefix holds two unrelated things — **9 colour 
 - **Inside a `TableCell` — and any container that shrinks to its content — `width` must be an absolute grid length, `calc(var(--ds-comp-unit) * N)`.** A percentage there resolves to 0 and the placeholder disappears. Percentages only where the container has a defined width.
 - Table recipe: one `<Skeleton width=… />` per cell, widths cycling `N = 20 15 18 14 17` units.
 
+- **Alert actions.** For a standard secondary action use secondaryLabel and onSecondaryClick. The slot owns outline. Omit variant (null in a binding plan). Only use Alert.Actions with a Button for an explicitly custom action. No action requested: omit both.
+
 **Table** — a ready register table: `<Table size="sm|md|lg" columns={columns} rows={rows} total={{...}} selectable state={{ status: 'ready' }} />`.
 
 - Column: `{ id, header, kind: 'text' | 'amount' | 'date' | 'status', accessor?, cell?, caption?, sortable? }`. `kind` sets alignment (`amount` → end), the sorting comparison and the cell treatment: `status` cells render a `Tag` with the dictionary word and its colour — `pending` neutral, `processing` info, `completed` positive, `failed` negative, `rejected` warning, `cancelled` neutral (owner decision 2026-12-13). The colour comes with the component: do not pass `semantic` yourself and do not invent a colour for a word outside the dictionary — an unknown word stays neutral.
 - `state` is one of `{ status: 'ready' }`, `{ status: 'loading', rows? }`, `{ status: 'empty', title, description? }`, `{ status: 'error', title, description }` — error text is cause · next action · code.
 - Total row values are keyed by column id: `total={{ date: 'Итого', amount: '2 897 088,74' }}`.
+- **Amount cells.** Use Table total only when requested. Per-value units need Table.Cell variant="amount" with suffix and, for totals, Table.Footer across all columns. Never fake totals with a body row.
 - Sorting: `sort` + `onSortChange`, or `defaultSort`; selection: `selectable` + `selectedIds`/`onSelectionChange`, or `defaultSelectedIds`; rows without `id` need `getRowId`.
 
 ## Where the truth lives
